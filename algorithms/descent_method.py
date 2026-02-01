@@ -62,16 +62,26 @@ class optimization_solver:
   def subspace_first_order_oracle(self,x,Mk):
     reduced_dim = Mk.shape[0]
     if isinstance(self.backward_mode,str):
-      if self.backward_mode == DIRECTIONALDERIVATIVE or self.backward_mode == FINITEDIFFERENCE:
+      if self.backward_mode == DIRECTIONALDERIVATIVE:
         return get_jvp(self.f,x,Mk)
+      elif self.backward_mode == FINITEDIFFERENCE:
+        d = np.zeros(reduced_dim,dtype=self.dtype)
+        h = 1e-4
+        z = self.f(x)
+        for i in range(reduced_dim):
+          d[i] = (self.f(x + h*Mk[i]) - z)/h
+        return jnp.array(d)
     elif self.backward_mode:
       subspace_func = lambda d:self.f(x + Mk.T@d)
       d = jnp.zeros(reduced_dim,dtype=self.dtype)
       return grad(subspace_func)(d)
   
   def subspace_second_order_oracle(self,x,Mk):
+    print(self.backward_mode)
     if isinstance(self.backward_mode,str):
-      if self.backward_mode == DIRECTIONALDERIVATIVE:
+      if self.backward_mode == DIRECTIONALDERIVATIVE or self.backward_mode == FINITEDIFFERENCE:
+        A = get_hessian_with_hvp(self.f,x,Mk)
+        print(A)
         return get_hessian_with_hvp(self.f,x,Mk)
     else:
       reduced_dim = Mk.shape[0]

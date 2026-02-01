@@ -34,7 +34,7 @@
     "alpha": 0.3,
     "beta": 0.8,
     "memory_size": 10,
-    "backward": "FD"
+    "backward": "DD"
   },
   "iteration": 700,
   "log_interval": 1,
