@@ -31,10 +31,10 @@
   "algorithms": {
     "solver_name": "APGD",
     "restart": true,
-    "eps": 0.0001,
     "beta": 0.8,
-    "alpha": 1,
-    "backward": "FD"
+    "eps": 0.0001,
+    "backward": "FD",
+    "alpha": 1
   },
   "iteration": 700,
   "log_interval": 10,

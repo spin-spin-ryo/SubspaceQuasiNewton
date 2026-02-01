@@ -30,14 +30,14 @@
   },
   "algorithms": {
     "solver_name": "RSRNM",
-    "backward": "DD",
-    "eps": 0.0001,
     "reduced_dim": 50,
-    "alpha": 0.3,
-    "beta": 0.8,
     "gamma": 1,
     "c1": 1.1,
-    "c2": 1
+    "c2": 1,
+    "alpha": 0.3,
+    "beta": 0.8,
+    "eps": 0.0001,
+    "backward": "DD"
   },
   "iteration": 10000,
   "log_interval": 100,

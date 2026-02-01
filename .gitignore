@@ -168,3 +168,4 @@ outputs/
 test.py
 nogithub/
 *.out
+*.pdf
