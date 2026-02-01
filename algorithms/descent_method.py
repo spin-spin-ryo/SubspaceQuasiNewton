@@ -77,6 +77,7 @@ class optimization_solver:
       return grad(subspace_func)(d)
   
   def subspace_second_order_oracle(self,x,Mk):
+    print(self.backward_mode)
     if isinstance(self.backward_mode,str):
       if self.backward_mode == DIRECTIONALDERIVATIVE or self.backward_mode == FINITEDIFFERENCE:
         return get_hessian_with_hvp(self.f,x,Mk)

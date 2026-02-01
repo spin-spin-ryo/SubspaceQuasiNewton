@@ -6,21 +6,9 @@
     "Fused": false,
     "data_name": "mnist",
     "layers_size": [
-      [
-        784,
-        64,
-        1
-      ],
-      [
-        64,
-        64,
-        1
-      ],
-      [
-        64,
-        10,
-        1
-      ]
+      [784, 64, 1],
+      [64, 64, 1],
+      [64, 10, 1]
     ],
     "activation": "relu",
     "criterion": "CrossEntropy"
@@ -35,7 +23,7 @@
     "backward": "FD",
     "eps": 0.0001,
     "memory_size": 10
-    },
+  },
   "iteration": 700,
   "log_interval": 1,
   "overwrite_save": false
